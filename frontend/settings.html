@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Security Copilot</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">Security Copilot</div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="window.location.href='index.html'">
+                    <span>🏠</span><span>Home</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='dashboard.html'">
+                    <span>📊</span><span>Dashboard</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='agents.html'">
+                    <span>🤖</span><span>Agents</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='promptbooks.html'">
+                    <span>📚</span><span>Promptbooks</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='custom-builds.html'">
+                    <span>🔧</span><span>Custom Builds</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='history.html'">
+                    <span>📜</span><span>History</span>
+                </li>
+                <li class="nav-item active">
+                    <span>⚙️</span><span>Settings</span>
+                </li>
+                <li class="nav-item" onclick="logout()">
+                    <span>🚪</span><span>Logout</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1>Settings</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="card">
+                    <h3>Account</h3>
+                    <p class="muted" id="userInfo">Loading user…</p>
+                </div>
+
+                <div class="card">
+                    <h3>Data</h3>
+                    <div class="row">
+                        <button class="btn btn-secondary" onclick="clearChatHistory()">Clear chat history</button>
+                        <button class="btn btn-secondary" onclick="clearCustomRules()">Clear custom rules</button>
+                    </div>
+                    <p class="muted" style="margin-top: 12px;">Clearing data affects only this browser.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
+

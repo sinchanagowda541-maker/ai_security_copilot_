@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promptbooks - Security Copilot</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">Security Copilot</div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="window.location.href='index.html'">
+                    <span>🏠</span><span>Home</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='dashboard.html'">
+                    <span>📊</span><span>Dashboard</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='agents.html'">
+                    <span>🤖</span><span>Agents</span>
+                </li>
+                <li class="nav-item active">
+                    <span>📚</span><span>Promptbooks</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='custom-builds.html'">
+                    <span>🔧</span><span>Custom Builds</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='history.html'">
+                    <span>📜</span><span>History</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='settings.html'">
+                    <span>⚙️</span><span>Settings</span>
+                </li>
+                <li class="nav-item" onclick="logout()">
+                    <span>🚪</span><span>Logout</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1>Promptbooks</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="clearOutput()">Clear</button>
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'">Open chat</button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="card">
+                    <h3>Threat Analysis Prompts</h3>
+                    <p class="muted">Run prebuilt prompts that query the backend AI + threat data.</p>
+                    <div class="row" style="margin-top: 12px;">
+                        <button class="pill" onclick="runPrompt('Analyze recent login attempts')">Analyze logins</button>
+                        <button class="pill" onclick="runPrompt('Perform threat hunting analysis')">Threat hunt</button>
+                        <button class="pill" onclick="runPrompt('Investigate security incident')">Investigate incident</button>
+                        <button class="pill" onclick="runPrompt('Generate security report')">Generate report</button>
+                        <button class="pill" onclick="runPrompt('Build KQL query for failed logins')">Build KQL</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Output</h3>
+                    <div id="promptOutput" class="list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/promptbooks.js"></script>
+</body>
+</html>
+

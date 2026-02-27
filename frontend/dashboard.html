@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat Analysis Dashboard - Security Copilot</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">Security Copilot</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <span>🏠</span>
+                    <span><a href="index.html" style="text-decoration: none; color: inherit;">Home</a></span>
+                </li>
+                <li class="nav-item active">
+                    <span>📊</span>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='agents.html'">
+                    <span>🤖</span>
+                    <span>Agents</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='promptbooks.html'">
+                    <span>📚</span>
+                    <span>Promptbooks</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='custom-builds.html'">
+                    <span>🔧</span>
+                    <span>Custom Builds</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='history.html'">
+                    <span>📜</span>
+                    <span>History</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='settings.html'">
+                    <span>⚙️</span>
+                    <span>Settings</span>
+                </li>
+                <li class="nav-item" onclick="logout()">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Threat Analysis Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="refreshDashboard()">🔄 Refresh</button>
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'">💬 Chat</button>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">🔴</div>
+                        <div class="metric-info">
+                            <div class="metric-label">Total Threats</div>
+                            <div class="metric-value" id="totalThreats">0</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">⚠️</div>
+                        <div class="metric-info">
+                            <div class="metric-label">High Severity</div>
+                            <div class="metric-value" id="highSeverity">0</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">📋</div>
+                        <div class="metric-info">
+                            <div class="metric-label">Active Incidents</div>
+                            <div class="metric-value" id="activeIncidents">0</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-info">
+                            <div class="metric-label">Risk Score</div>
+                            <div class="metric-value" id="riskScore">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Threats by Severity</h3>
+                        <div id="severityChart" class="chart-container"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Threats by Type</h3>
+                        <div id="typeChart" class="chart-container"></div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <h3>Recent Activity</h3>
+                    <div id="recentActivity" class="activity-list"></div>
+                </div>
+
+                <!-- Top Threats Table -->
+                <div class="table-section">
+                    <h3>Top Threats</h3>
+                    <div class="table-container">
+                        <table id="threatsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Type</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                    <th>Detected</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="threatsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

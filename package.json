@@ -1,0 +1,26 @@
+{
+  "name": "microsoft-security-copilot-replica",
+  "version": "1.0.0",
+  "description": "Full-stack replica of Microsoft AI Security Copilot",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": [
+    "security",
+    "ai",
+    "copilot",
+    "threat-detection",
+    "incident-response"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

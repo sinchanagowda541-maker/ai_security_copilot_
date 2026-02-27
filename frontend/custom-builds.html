@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Builds - Security Copilot</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">Security Copilot</div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="window.location.href='index.html'">
+                    <span>🏠</span><span>Home</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='dashboard.html'">
+                    <span>📊</span><span>Dashboard</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='agents.html'">
+                    <span>🤖</span><span>Agents</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='promptbooks.html'">
+                    <span>📚</span><span>Promptbooks</span>
+                </li>
+                <li class="nav-item active">
+                    <span>🔧</span><span>Custom Builds</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='history.html'">
+                    <span>📜</span><span>History</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='settings.html'">
+                    <span>⚙️</span><span>Settings</span>
+                </li>
+                <li class="nav-item" onclick="logout()">
+                    <span>🚪</span><span>Logout</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1>Custom Builds</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="loadRules()">Refresh</button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="card">
+                    <h3>Create a custom detection rule (demo)</h3>
+                    <p class="muted">Stored locally in your browser (no database yet).</p>
+                    <div class="row" style="margin-top: 12px;">
+                        <input id="ruleName" class="input" placeholder="Rule name">
+                        <input id="ruleKeyword" class="input" placeholder="Match keyword (e.g., malware)">
+                        <button class="btn btn-primary" onclick="createRule()">Save rule</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Saved rules</h3>
+                    <div id="rulesList" class="list"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Run rule against threats</h3>
+                    <div class="row">
+                        <select id="ruleSelect" class="input" style="min-width: 260px;"></select>
+                        <button class="btn btn-primary" onclick="runSelectedRule()">Run</button>
+                    </div>
+                    <div id="ruleResults" class="list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/custom-builds.js"></script>
+</body>
+</html>
+

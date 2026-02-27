@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agents - Security Copilot</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">Security Copilot</div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="window.location.href='index.html'">
+                    <span>🏠</span><span>Home</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='dashboard.html'">
+                    <span>📊</span><span>Dashboard</span>
+                </li>
+                <li class="nav-item active">
+                    <span>🤖</span><span>Agents</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='promptbooks.html'">
+                    <span>📚</span><span>Promptbooks</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='custom-builds.html'">
+                    <span>🔧</span><span>Custom Builds</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='history.html'">
+                    <span>📜</span><span>History</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='settings.html'">
+                    <span>⚙️</span><span>Settings</span>
+                </li>
+                <li class="nav-item" onclick="logout()">
+                    <span>🚪</span><span>Logout</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1>Agents</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="loadThreats()">Refresh threats</button>
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'">Open chat</button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="card">
+                    <h3>Threat Hunter Agent</h3>
+                    <p class="muted">Filter threats by type (e.g., malware, phishing) and remediate.</p>
+                    <div class="row" style="margin-top: 12px;">
+                        <input id="criteriaInput" class="input" placeholder="Search criteria (optional)">
+                        <button class="btn btn-primary" onclick="runThreatHunt()">Run hunt</button>
+                        <button class="btn btn-secondary" onclick="loadThreats()">Show all</button>
+                    </div>
+                    <div id="huntResults" class="list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/agents.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft AI Security Copilot</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">Security Copilot</div>
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <span>🏠</span>
+                    <span>Home</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='dashboard.html'">
+                    <span>📊</span>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='agents.html'">
+                    <span>🤖</span>
+                    <span>Agents</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='promptbooks.html'">
+                    <span>📚</span>
+                    <span>Promptbooks</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='custom-builds.html'">
+                    <span>🔧</span>
+                    <span>Custom Builds</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='history.html'">
+                    <span>📜</span>
+                    <span>History</span>
+                </li>
+                <li class="nav-item" onclick="window.location.href='settings.html'">
+                    <span>⚙️</span>
+                    <span>Settings</span>
+                </li>
+                <li class="nav-item" onclick="logout()">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Security Copilot</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="shareBtn">Share</button>
+                    <button class="btn btn-primary" id="newSessionBtn">New Session</button>
+                </div>
+            </div>
+
+            <div class="chat-container" id="chatContainer">
+                <div class="message assistant">
+                    <div class="message-avatar">🛡️</div>
+                    <div class="message-content">
+                        <p>Welcome to Security Copilot. I'm here to help you with:</p>
+                        <ul style="margin-top: 8px; margin-left: 20px;">
+                            <li>Incident response and investigation</li>
+                            <li>Threat hunting and analysis</li>
+                            <li>Security posture management</li>
+                            <li>Building KQL queries</li>
+                            <li>Generating security reports</li>
+                        </ul>
+                        <p style="margin-top: 12px;">What would you like to investigate today?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prompt-bar">
+                <div class="prompt-input-container">
+                    <input type="text" class="prompt-input" id="promptInput" 
+                           placeholder="Ask me anything about security... (e.g., 'Analyze recent login attempts', 'Check for suspicious activity')"
+                           autocomplete="off">
+                    <button class="send-btn" id="sendBtn">→</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="panel-section">
+                <h3>Security Metrics</h3>
+                <div class="security-metric">
+                    <div class="metric-label">Active Threats</div>
+                    <div class="metric-value" id="activeThreats">12</div>
+                </div>
+                <div class="security-metric">
+                    <div class="metric-label">Incidents Today</div>
+                    <div class="metric-value" id="incidentsToday">3</div>
+                </div>
+                <div class="security-metric">
+                    <div class="metric-label">Risk Score</div>
+                    <div class="metric-value" id="riskScore">Medium</div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="quickAction('investigate')">
+                        🔍 Investigate Incident
+                    </button>
+                    <button class="quick-action-btn" onclick="quickAction('threat')">
+                        🎯 Threat Hunt
+                    </button>
+                    <button class="quick-action-btn" onclick="quickAction('report')">
+                        📊 Generate Report
+                    </button>
+                    <button class="quick-action-btn" onclick="quickAction('query')">
+                        🔎 Build KQL Query
+                    </button>
+                    <button class="quick-action-btn" onclick="quickAction('remediate')">
+                        🛠️ Remediate Threat
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>Data Sources</h3>
+                <ul class="sources-list">
+                    <li>✓ Microsoft Defender XDR</li>
+                    <li>✓ Microsoft Sentinel</li>
+                    <li>✓ Microsoft Intune</li>
+                    <li>✓ Azure Firewall</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
